@@ -42,6 +42,10 @@ one-time Kiln migration predates this registry and needs manual review.
 As with all external PRs, a maintainer separately approves workflow runs.
 Treat results from proposed workflows as advisory. Reproduce independently.
 
+The repository owner can [check a maintenance or selection PR](../OWNER.md)
+separately. That command cannot approve publisher data. For a final
+withdrawal see the [end-of-support procedure](../WITHDRAW.md).
+
 For a release, inspect `permissionChanges`, the listing claims, license and
 support contact against the package. Old manifests, release pairs and
 withdrawals must survive. Append at most one higher snapshot. Dropping

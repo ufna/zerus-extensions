@@ -1,7 +1,7 @@
 # Write a package listing
 
-Start with [Fleet Pulse](kiln/listings/fleet-pulse.json) for a first
-release or [Batch Watch](kiln/listings/batch-watch.json) for an update.
+Use the example below for a first release and see
+[Batch Watch](kiln/listings/batch-watch.json) for a version history.
 Put one UTF-8 JSON file in `catalog/NAMESPACE/listings/` for each active
 package in the latest catalog. Remove only the first label from its ID
 for the filename. For example, `trestle.team.desk` uses
@@ -10,6 +10,47 @@ for the filename. For example, `trestle.team.desk` uses
 Keep the listing separate from the manifest, signed catalog and generated
 review record. The listing helps a person choose a package. Only the
 verified package determines its requirements and permissions.
+
+## Describe what the user will see
+
+Run `hgs extension describe` and match each contribution by its exact
+`query`. Read `coverage` and `dataUse` before drafting the listing.
+Older CLI versions may lack these fields. Check the [author guide](https://github.com/ufna/zerus/blob/main/docs/extension-author.md)
+if a field is missing. The manifest value `scope: "selection"` alone
+does not say which sessions are counted.
+
+* Overview totals cover all computers. A session can lack current data
+  when its computer's status feed is stale. An idle session on a current
+  connection still has a status.
+* A Sessions view respects existing filters. It can narrow the visible
+  list without changing the underlying sessions.
+* Inspector results describe one session. A bounded Activity window
+  does not guarantee coverage of a specific time range.
+
+For example, a package with `overview.attention/1` and
+`overview.offline/1` could use the following listing. Replace the
+illustrative identity, license and support link with verified values.
+
+```json
+{
+  "schema": 1,
+  "id": "ember.watch",
+  "version": "1.0.0",
+  "defaultLocale": "en",
+  "locales": {
+    "en": {
+      "name": "Shift Watch",
+      "description": "Overview shows two totals across all computers. See how many sessions need attention and how many lack a current status.",
+      "dataUse": "Zerus counts sessions by attention and by the freshness of the computer's status feed."
+    }
+  },
+  "license": "MIT",
+  "support": "https://example.test/support",
+  "history": [{"version": "1.0.0", "summary": "Show two Overview counts."}]
+}
+```
+
+## Listing fields
 
 | Field | What to provide |
 | --- | --- |
