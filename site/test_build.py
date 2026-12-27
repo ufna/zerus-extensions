@@ -56,6 +56,18 @@ class WebsiteTests(unittest.TestCase):
                 self.assertIn("img-src 'self'", html)
         self.assertFalse(any(name.endswith(".png") for name in first))
 
+    def test_download_is_exact_and_disappears_on_withdrawal(self):
+        entry = sample()
+        files = self.render([entry])
+        path = "assets/manifests/" + entry["digest"] + ".json"
+        self.assertEqual(sha256(files[path]).hexdigest(), entry["digest"])
+        self.assertEqual(json.loads(files[path]), entry["manifest"])
+        for lang, base in (("", ""), ("ru/", "../")):
+            page = files[lang + "ember.review.html"].decode()
+            self.assertIn('href="' + base + path + '" download="ember.review-1.0.0.json"', page)
+        self.assertNotIn(path, self.render([], [{"id": "ember.review", "version": "1.0.0",
+                                              "digest": entry["digest"], "namespace": "ember"}]))
+
     def test_withdrawal_clears_old_output(self):
         entry = sample()
         self.render([entry])

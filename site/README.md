@@ -58,3 +58,13 @@ The Zerus symbol comes from the desktop's MIT-licensed tray artwork.
 ```sh
 node site/sandbox/capture.cjs /path/to/zerus/client
 ```
+
+## Installing ahead of the bundled selection
+
+Each detail page offers the selected data manifest for a manual file import.
+The SHA-256 of the entire file matches its manifest digest. New builds omit
+withdrawn offers and their files. Previously saved files can be stale.
+A user should check the live listing and compare the ID, version, digest and
+permissions in Zerus before confirming. The native API compatibility check
+and existing publisher-key rules still apply. The file receives no authority
+from its name. No executable modules or remote sources are included.
