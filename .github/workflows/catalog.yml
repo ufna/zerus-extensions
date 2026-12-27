@@ -21,7 +21,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ufna/zerus
-          ref: c2cfcc506c46ad607057043e319a3d77220b415d
+          ref: be1ca8c91ea41615866a945033f3c4c84eacade9
           path: upstream
           persist-credentials: false
           sparse-checkout: |

@@ -24,6 +24,7 @@ does not say which sessions are counted.
   connection still has a status.
 * A Sessions view respects existing filters. It can narrow the visible
   list without changing the underlying sessions.
+* Team phase progress requires the Teams preview and a complete selected phase. It includes accepted, remaining and cancelled counts without task text.
 * Inspector results describe one session. A bounded Activity window
   does not guarantee coverage of a specific time range.
 
