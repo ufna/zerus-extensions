@@ -42,19 +42,21 @@ exact package ID, version, current history, support and license. Never put
 private data, credentials or signing material in these files.
 
 4. Fork this repository. From the same working folder prepare a branch
-   from current upstream main. Use trusted tools only.
+   from current upstream main. Set `FORK_OWNER` to the GitHub login that owns
+   your fork. Use trusted tools only.
 
 ```sh
 git clone https://github.com/ufna/zerus-extensions.git
 cd zerus-extensions
+git remote add fork "https://github.com/${FORK_OWNER}/zerus-extensions.git"
 git switch -c submit-watch
 python3 -B tools/submit.py ../proposal.json ../listing.json
 git status --short
 ```
 
 5. Inspect the files and permissions. Commit only the proposed namespace
-   under `catalog/`. Push your branch to your fork and open a PR against
-   this repository. The helper creates local files only. It can check an
+   under `catalog/`. When authorized, run `git push -u fork HEAD` and
+   open a PR against `ufna/zerus-extensions` main. The helper creates local files only. It can check an
    expected submitter with `--actor LOGIN --actor-id ID`. The online review
    always checks the actual PR author and the exact head revision.
 6. Respond on the PR. Every change needs fresh review. After acceptance
