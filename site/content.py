@@ -51,6 +51,16 @@ RUSSIAN = {
     "Publisher": "Автор",
     "Version": "Версия",
     "License": "Лицензия",
+    "Install from a file": "Установка из файла",
+    "Download package JSON": "Скачать пакет JSON",
+    "To use this version without waiting for a bundled catalog update, save its JSON file. "
+    "In Zerus open Settings → Extensions → More → Import. "
+    "Review the package ID, version, SHA-256 and permissions. You need a compatible API. "
+    "A saved file will not receive future withdrawal notices on its own.":
+        "Чтобы получить эту версию до обновления встроенного каталога, сохраните JSON. "
+        "В Zerus откройте «Настройки → Расширения → Ещё → Импорт». "
+        "Сверьте ID, версию, SHA-256 и разрешения. Нужен совместимый API. "
+        "Сам файл не получает уведомлений об отзыве.",
     "Manifest SHA-256": "SHA-256 манифеста",
     "Support": "Поддержка",
     "Project": "Сайт проекта",

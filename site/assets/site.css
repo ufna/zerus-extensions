@@ -285,3 +285,6 @@ ul { padding: 0; list-style: none }
   *, *::before, *::after { transition: none !important }
   article:hover .preview img { transform: none }
 }
+.facts details p { margin: 12px 0; color: var(--quiet); font-size: .95rem }
+.facts .download { display: inline-flex; gap: .5rem; align-items: center; min-height: 44px; font-weight: 650; color: var(--accent) }
+.facts details + details { border-top: 0; margin-top: 0 }
