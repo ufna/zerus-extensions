@@ -1,0 +1,71 @@
+name: Catalog
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out trusted tools
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Get the pinned Zerus validators
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ufna/zerus
+          ref: c2cfcc506c46ad607057043e319a3d77220b415d
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: |
+            crates/extension-contract
+            client/src/extensions
+      - name: Prepare offline validation
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal
+          echo RUSTUP_TOOLCHAIN=1.100.1 >> "$GITHUB_ENV"
+          ln -s "$PWD/upstream/crates" crates
+          cargo +1.100.1 fetch --locked --manifest-path crates/extension-contract/Cargo.toml
+      - name: Review proposed data using the protected base
+        if: github.event_name == 'pull_request' && github.event.pull_request.base.sha != 'ec2bbc0ef01730677ae05ad770e45b0010ed3d5c'
+        env:
+          NUMBER: ${{ github.event.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          LOGIN: ${{ github.event.pull_request.user.login }}
+          ACCOUNT: ${{ github.event.pull_request.user.id }}
+        run: |
+          git fetch --no-tags https://github.com/ufna/zerus-extensions.git "refs/pull/$NUMBER/head"
+          test "$(git rev-parse --verify FETCH_HEAD)" = "$HEAD_SHA"
+          python3 -B tools/preflight.py "$HEAD_SHA" "$LOGIN" "$ACCOUNT"
+      - name: Reproduce reviewed releases
+        if: github.event_name == 'push'
+        env:
+          PREVIOUS: ${{ github.event.before }}
+        run: |
+          python3 -B catalog/review.py --audit
+          if [[ "$PREVIOUS" == 0000000000000000000000000000000000000000 ]]; then
+            selected=initial
+          else
+            selected=$(git diff --name-only "$PREVIOUS" HEAD -- catalog.json catalog/official-sources.lock)
+          fi
+          if [[ -n "$selected" ]]; then
+            python3 -B catalog/official.py --check catalog.json
+            sha256sum catalog.json
+            echo "PUBLISH_CATALOG=yes" >> "$GITHUB_ENV"
+          fi
+      - name: Archive the exact selection
+        if: github.event_name == 'push' && env.PUBLISH_CATALOG == 'yes'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: zerus-extensions-${{ github.sha }}
+          path: |
+            catalog.json
+            catalog/official-sources.lock
+          if-no-files-found: error
