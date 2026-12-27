@@ -65,6 +65,11 @@ git status --short
 
 ## For reviewers
 
+Use the [read-only reviewer](REVIEWER.md) to reproduce an open package
+proposal and inspect changes in data use, permissions, listings and
+withdrawals. It checks the exact commits and CI run. The report leaves the
+approval to an independent maintainer.
+
 Use the [review instructions](catalog/README.md#review-a-submission) before
 merging. Maintainers select releases with [the offline exporter](catalog/OFFICIAL.md).
 Never use an unsigned download of `catalog.json` as installation authority.
