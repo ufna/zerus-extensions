@@ -1,5 +1,6 @@
 """Review exact Git objects with trusted base tools. A successful preflight grants no approval."""
 
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -103,6 +104,14 @@ def preflight(head, actor, number):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("head", help="full proposed Git commit ID, already fetched locally")
+    parser.add_argument("login", help="GitHub login that opened the proposal")
+    parser.add_argument("account", help="numeric GitHub account ID")
+    # Keep positional validation and machine-readable rejection semantics.
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        parser.print_help()
+        raise SystemExit(0)
     try:
         print(json.dumps(preflight(*sys.argv[1:]), sort_keys=True))
     except (ValueError, KeyError, TypeError, RecursionError, OSError, subprocess.SubprocessError) as error:

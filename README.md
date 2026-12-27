@@ -70,3 +70,10 @@ merging. Maintainers select releases with [the offline exporter](catalog/OFFICIA
 Never use an unsigned download of `catalog.json` as installation authority.
 The app carries a reproducible snapshot in its own distribution. Direct online
 updates and third-party executable plugins are outside this release.
+
+For end of support, use the [withdrawal guide](WITHDRAW.md). It covers
+removing the final offer without losing a release or withdrawal.
+
+For the repository owner's own documentation, tools and reproducible
+operator selections, see [owner decisions](OWNER.md). This path does
+not accept publisher changes or cast a review vote.
