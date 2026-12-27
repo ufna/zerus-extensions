@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "kiln.phase-progress",
+  "version": "1.0.0",
+  "defaultLocale": "en",
+  "locales": {
+    "en": {
+      "name": "Phase Progress",
+      "description": "See accepted, remaining and cancelled work in the selected phase of a Zerus team. Requires the Teams preview.",
+      "dataUse": "Zerus counts tasks and checks in the loaded phase. No task text or member details are shared."
+    },
+    "ru": {
+      "name": "Прогресс этапа",
+      "description": "Показывает, сколько задач и проверок принято, сколько осталось и сколько отменено на выбранном этапе. Требуется предварительная версия Teams.",
+      "dataUse": "Zerus считает задачи и проверки загруженного этапа. Тексты задач и данные участников не передаются."
+    }
+  },
+  "license": "MIT",
+  "support": "https://github.com/ufna/zerus/issues",
+  "history": [
+    { "version": "1.0.0", "summary": "Added phase progress for Teams." }
+  ]
+}
