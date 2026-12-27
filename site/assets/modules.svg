@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 246" fill="none">
+  <defs>
+    <pattern id="grid" width="72" height="40" patternUnits="userSpaceOnUse">
+      <path d="M0 0 72 40M0 40 72 0" stroke="#90d5d3" stroke-opacity=".22" stroke-width=".7"/>
+    </pattern>
+    <radialGradient id="fade">
+      <stop stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="veil"><ellipse cx="280" cy="128" rx="280" ry="126" fill="url(#fade)"/></mask>
+    <linearGradient id="glass" x2="1" y2="1">
+      <stop stop-color="#269f9f"/>
+      <stop offset=".58" stop-color="#157676"/>
+      <stop offset="1" stop-color="#40ba9b"/>
+    </linearGradient>
+    <linearGradient id="side">
+      <stop stop-color="#29a896"/>
+      <stop offset=".06" stop-color="#116865"/>
+      <stop offset=".45" stop-color="#1b8478"/>
+      <stop offset=".5" stop-color="#57dac1"/>
+      <stop offset=".56" stop-color="#156b62"/>
+      <stop offset=".96" stop-color="#0f514e"/>
+      <stop offset="1" stop-color="#258473"/>
+    </linearGradient>
+    <linearGradient id="violet" x2=".95" y2=".6">
+      <stop stop-color="#7a7add"/><stop offset="1" stop-color="#393973"/>
+    </linearGradient>
+    <linearGradient id="blue" x2=".8" y2="1">
+      <stop stop-color="#3374a9"/><stop offset="1" stop-color="#1c415a"/>
+    </linearGradient>
+    <filter id="halo" x="-60%" y="-90%" width="220%" height="280%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <path id="tile" d="M-94-9 -16-52Q0-61 16-52L94-9Q110 0 94 9L16 52Q0 61-16 52L-94 9Q-110 0-94-9Z"/>
+    <path id="rim" d="M-102 0Q-102 5-94 9L-16 52Q0 61 16 52L94 9Q102 5 102 0V12Q102 17 94 21L16 64Q0 73-16 64L-94 21Q-102 17-102 12Z"/>
+    <g id="layer" stroke="#64ebce" stroke-width="1.1">
+      <use href="#rim" fill="url(#side)"/>
+      <use href="#tile" fill="url(#glass)"/>
+      <use href="#tile" transform="scale(.89)" opacity=".47"/>
+    </g>
+    <g id="node">
+      <circle r="7" stroke-width=".8" opacity=".6"/>
+      <circle r="2.4" fill="currentColor"/>
+    </g>
+  </defs>
+  <rect width="560" height="246" fill="url(#grid)" mask="url(#veil)"/>
+  <g stroke="#56cabc" stroke-linejoin="round">
+    <path d="M57 159 99 182 187 133H301L432 206M121 93 212 43 257 68M351 116 438 68 500 102M276 152 161 216" opacity=".68"/>
+    <path d="M26 114 99 154 174 112 316 192 430 129 503 169M91 46 159 84 232 44M349 65 409 32" stroke-dasharray="3 5" opacity=".62"/>
+    <g color="#94fff0">
+      <use href="#node" x="99" y="182"/><use href="#node" x="432" y="206"/>
+      <use href="#node" x="212" y="43"/><use href="#node" x="500" y="102"/>
+      <circle cx="161" cy="216" r="2.4" fill="currentColor"/>
+      <circle cx="409" cy="32" r="2.4" fill="currentColor"/>
+    </g>
+  </g>
+  <g transform="translate(282 93)">
+    <use href="#layer" y="57" opacity=".5"/>
+    <use href="#tile" y="45" fill="#42ffcf" filter="url(#halo)" opacity=".54"/>
+    <use href="#layer" y="29" opacity=".84"/>
+    <use href="#tile" y="19" fill="#4dffd4" filter="url(#halo)" opacity=".74"/>
+    <use href="#layer"/>
+    <use href="#tile" stroke="#c1ffeb" stroke-width="1.6"/>
+    <g transform="matrix(1.75 .97 -1.75 .97 0 1)">
+      <path d="M-14-14H-5V-17A5 5 0 0 1 5-17V-14H14V-5H17A5 5 0 0 1 17 5H14V14H5V11A5 5 0 0 0-5 11V14H-14V5H-11A5 5 0 0 0-11-5H-14Z" fill="#cbffec" stroke="#f0fffa" stroke-width="1.2" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g transform="translate(122 96)">
+    <g transform="scale(.43)" stroke="#aacaff" stroke-width="2.2">
+      <use href="#rim" fill="#193953"/><use href="#tile" fill="url(#blue)"/>
+    </g>
+    <path d="M-19 2 -12 6 -1-8 0 7 11-5 13-1 20 3" stroke="#bce9ff" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(430 130)">
+    <g transform="scale(.48)" stroke="#bfb3ff" stroke-width="2.1">
+      <use href="#rim" fill="#343162"/><use href="#tile" fill="url(#violet)"/>
+    </g>
+    <path d="M-20 1 0-10 20 1 0 12Z M-10-4 10 6M-10 6 10-4" stroke="#e5deff" stroke-width="2.6" stroke-linejoin="round"/>
+  </g>
+</svg>

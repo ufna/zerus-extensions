@@ -1,6 +1,6 @@
 # Zerus Extensions
 
-[Submit a package](#submit-a-package) / [Review queue](https://github.com/ufna/zerus-extensions/pulls) / [Publishers](catalog/publishers.json) / [Desktop selection](catalog.json)
+[Browse extensions](https://ufna.github.io/zerus-extensions/) / [Submit a package](#submit-a-package) / [Review queue](https://github.com/ufna/zerus-extensions/pulls) / [Publishers](catalog/publishers.json) / [Desktop selection](catalog.json)
 
 Find packages in **Zerus → Settings → Extensions → Catalog** on a build that
 includes the selection. Check the publisher and access, install, then enable in
@@ -77,3 +77,22 @@ removing the final offer without losing a release or withdrawal.
 For the repository owner's own documentation, tools and reproducible
 operator selections, see [owner decisions](OWNER.md). This path does
 not accept publisher changes or cast a review vote.
+
+## Release a reviewed selection
+
+After a release or listing decision merges, use the exact reviewed main
+commit in a clean trusted checkout. Inspect the proposed pin, the listing
+hashes, the offer and withdrawal counts and the complete generated diff.
+
+```sh
+python3 -B tools/select_release.py kiln --base "$REVIEWED_MAIN" --hgs "$(command -v hgs)"
+python3 -B tools/select_release.py kiln --base "$REVIEWED_MAIN" --hgs "$(command -v hgs)" --patch > ../selection.patch
+git apply --check ../selection.patch
+```
+
+A `current` result has no patch. Otherwise create a branch at that exact
+commit, apply the inspected patch, and open a separate selection PR.
+[Owner review](OWNER.md) checks both files against the protected base.
+After merge, the catalog workflow publishes the browser from the exact
+selection. The desktop uses its [own reviewed sync](https://github.com/ufna/zerus/blob/main/catalog/OFFICIAL.md).
+A browser link can only open a review of the matching desktop package.
