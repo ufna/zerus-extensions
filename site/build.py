@@ -31,6 +31,10 @@ SLOTS = {
 MANUAL = ("In Zerus, open Settings → Extensions → Catalog and search for the package ID. "
           "If the catalog or version is missing, check Settings → Updates for a recent Dev build. "
           "Stable 0.51.0 predates the catalog.")
+IMPORT = ("To use this version without waiting for a bundled catalog update, save its JSON file. "
+          "In Zerus open Settings → Extensions → More → Import. "
+          "Review the package ID, version, SHA-256 and permissions. You need a compatible API. "
+          "A saved file will not receive future withdrawal notices on its own.")
 REVIEW = ("Opening the review from this page requires a recent Zerus Dev build with extension links. "
           "Check the publisher and permissions before installing, then enable the package in My extensions.")
 
@@ -273,6 +277,9 @@ class Pages:
 <div><dt>{t("Version")}</dt><dd>{escape(version)}</dd></div>
 <div><dt>{t("License")}</dt><dd>{escape(card["license"])}</dd></div></dl>
 <output aria-live="polite"></output>
+<details><summary>{t("Install from a file")}{icon("down")}</summary>
+<p>{t(IMPORT)}</p>
+<a class="download" href="{self.assets}manifests/{entry["digest"]}.json" download="{key}-{escape(version)}.json">{t("Download package JSON")} {icon("install")}</a></details>
 <details><summary>{t("Manifest SHA-256")}{icon("down")}</summary><code>{entry["digest"]}</code></details>
 <div class="links">{links}</div></section></div>
 </div></div>"""
@@ -289,7 +296,11 @@ def build(source=ROOT.parent / "catalog.json", output=ROOT / "dist"):
         assets.mkdir(parents=True)
         (dest / ".nojekyll").touch()
         names = {"site.css", "site.js", "zerus.svg", "modules.svg"}
+        manifests = assets / "manifests"
+        manifests.mkdir()
         for entry in entries:
+            # selection() already verified every digest against these canonical bytes.
+            (manifests / (entry["digest"] + ".json")).write_bytes(official.encoded(entry["manifest"])[:-1])
             if example := EXAMPLES.get(entry["digest"]):
                 names.add(example["art"] + ".png")
         for name in sorted(names):
