@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "namespace": "kiln",
+  "catalogVersion": "1.0.1",
+  "sha256": "eb07388c0b842e4492c7811367b3e50ab564eadea56aceeefd58d200da132159",
+  "packages": [
+    {
+      "id": "kiln.batch-watch",
+      "version": "1.1.0",
+      "digest": "88604fd8f3487830ccf841651fa7f275180468c707c5e43bf2c8ab83fa3df2cd",
+      "requires": {
+        "session.inspector/1": 2
+      },
+      "permissions": [
+        "activity.groups.render/1",
+        "session.progress.render/1"
+      ]
+    },
+    {
+      "id": "kiln.fleet-pulse",
+      "version": "1.0.0",
+      "digest": "ad39e5a8cd02c121f4cd38e20b04b91bfa60ec451e3ccd8775ccc9282fcb86f1",
+      "requires": {
+        "overview.metric/1": 0
+      },
+      "permissions": [
+        "overview.active.read/1",
+        "overview.all.read/1"
+      ]
+    },
+    {
+      "id": "kiln.shift-handoff",
+      "version": "1.0.0",
+      "digest": "cf7e394aba01cc7d285f8fad6961ccd543868d418e409be47dbd406b44857a9a",
+      "requires": {
+        "session.inspector/1": 1
+      },
+      "permissions": [
+        "session.progress.render/1",
+        "session.subagents.render/1",
+        "activity.breakdown.render/1"
+      ]
+    },
+    {
+      "id": "kiln.phase-progress",
+      "version": "1.0.0",
+      "digest": "85a968533269c3cf845a6108c71c1429c4379d76f0c14e706bdba309f7e26f21",
+      "requires": {
+        "teams.phase/1": 0
+      },
+      "permissions": [
+        "teams.progress.render/1"
+      ]
+    }
+  ],
+  "withdrawn": [
+    {
+      "id": "kiln.batch-watch",
+      "version": "1.0.0",
+      "digest": "03a65ee4b07d59950ddb58b01e90aaffb82b750704e5acdb6ab51289050d78db"
+    }
+  ]
+}
